@@ -1,0 +1,14 @@
+{
+  "description": "Frozen external CC3M global-presence references used by the manuscript. These are fitted parameters, not benchmark-answer fits. Localized MCQ references remain separate.",
+  "openai": {
+    "threshold": 0.21472659994783683,
+    "encoder": "OpenAI CLIP ViT-B/32 QuickGELU",
+    "source": "localized_reflection_20261026/openai/calibrators.json: recalibrated_global.threshold",
+    "calibration_images": 300000
+  },
+  "laion": {
+    "threshold": 0.14696730011295916,
+    "encoder": "LAION-2B CLIP ViT-B/32 laion2b_s34b_b79k",
+    "source": "laion2b/cc3m_presence_calibration/calibrators.json: global_clip.threshold"
+  }
+}

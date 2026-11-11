@@ -1,0 +1,16 @@
+torch
+torchvision
+open_clip_torch
+numpy
+pandas
+Pillow
+tqdm
+opencv-python
+spacy
+transformers
+# optional, only needed for cc3m_download_hf_mirror.py's --auto-download path:
+huggingface_hub
+webdataset
+
+# Used by calibration fitting and statistical helpers.
+scipy

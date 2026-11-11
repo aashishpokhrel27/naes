@@ -1,0 +1,12 @@
+{
+  "detector": "google/owlvit-base-patch32",
+  "tau": 0.06,
+  "external_accuracy": 0.8966666666666666,
+  "n_scores": 900,
+  "n_categories_used": 30,
+  "precision_present": 0.9219858156028369,
+  "precision_absent": 0.8742138364779874,
+  "absent_present_precision_ratio": 0.9481857764876633,
+  "source": "Historical coco_detector_correction/owlvit_external_tau.json aggregate calibration artifact",
+  "provenance_limit": "The aggregate artifact contains no source image identifiers or per-score records. Exact calibration regeneration and the claimed zero image overlap cannot be independently verified from this artifact alone. No VALSE answers are used to fit or select this threshold by the release evaluator."
+}

@@ -1,0 +1,23 @@
+# Local data, checkpoints, generated experiments and machine configuration.
+/cache/
+/outputs/
+/data/
+/checkpoints/
+/negsplit/checkpoints/
+/.aws/
+/.codex/
+/.agents/
+.env
+.env.local
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/local_paths.env
+/assets/
+/reproduction.env
+
+# Generated artifacts at any directory depth and internal handoff notes.
+**/outputs/
+*.log
+logs_*.txt
+/docs/DEVELOPMENT_NOTES.md
