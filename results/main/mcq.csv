@@ -1,0 +1,13 @@
+backbone,dataset,method,Pos,Neg.-only,Hyb,Overall,n
+openai,COCO-MCQ,Plain CLIP (measured),69.1,6.8,39.2,39.2,5914
+openai,COCO-MCQ,"Ours (1) NAES independent, lambda=0.3",76.8,68.1,65.7,70.3,5914
+openai,COCO-MCQ,"Ours (2) NAES conditioned, lambda=0.3",76.6,84.4,75.5,78.7,5914
+openai,VOC-MCQ,Plain CLIP (measured),82.7,3.3,58.9,38.7,5031
+openai,VOC-MCQ,"Ours (1) NAES independent, lambda=0.3",88.7,71.3,87.9,81.0,5031
+openai,VOC-MCQ,"Ours (2) NAES conditioned, lambda=0.3",86.4,94.2,90.4,91.5,5031
+laion,COCO-MCQ,Plain CLIP (measured),44.5,14.0,14.8,24.8,5914
+laion,COCO-MCQ,"Ours (1) NAES independent, lambda=0.3",78.2,73.2,72.2,74.6,5914
+laion,COCO-MCQ,"Ours (2) NAES conditioned, lambda=0.3",80.8,87.8,79.1,82.4,5914
+laion,VOC-MCQ,Plain CLIP (measured),66.3,5.4,37.0,27.6,5031
+laion,VOC-MCQ,"Ours (1) NAES independent, lambda=0.3",90.5,69.7,89.7,81.4,5031
+laion,VOC-MCQ,"Ours (2) NAES conditioned, lambda=0.3",90.6,95.8,91.1,93.0,5031

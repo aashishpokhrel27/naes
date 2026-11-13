@@ -1,0 +1,259 @@
+
+openai-COCO-MCQ:   0%|          | 0/7 [00:00<?, ?it/s]
+openai-COCO-MCQ: external calibration:   0%|          | 0/7 [00:01<?, ?it/s]openai external features 400 / 4184 seconds 5.1
+openai external features 800 / 4184 seconds 9.2
+openai external features 1200 / 4184 seconds 13.4
+openai external features 1600 / 4184 seconds 17.5
+openai external features 2000 / 4184 seconds 21.7
+openai external features 2400 / 4184 seconds 25.9
+openai external features 2800 / 4184 seconds 30.0
+openai external features 3200 / 4184 seconds 34.2
+openai external features 3600 / 4184 seconds 38.4
+openai external features 4000 / 4184 seconds 42.6
+openai external features 4184 / 4184 seconds 44.5
+
+openai-COCO-MCQ: external calibration:  14%|█▍        | 1/7 [00:54<05:24, 54.08s/it]
+openai-COCO-MCQ: extracting crop features:  14%|█▍        | 1/7 [00:54<05:24, 54.08s/it]openai coco features 400 / 3926 seconds 4.7
+openai coco features 800 / 3926 seconds 9.0
+openai coco features 1200 / 3926 seconds 13.2
+openai coco features 1600 / 3926 seconds 17.4
+openai coco features 2000 / 3926 seconds 21.6
+openai coco features 2400 / 3926 seconds 25.9
+openai coco features 2800 / 3926 seconds 30.1
+openai coco features 3200 / 3926 seconds 34.4
+openai coco features 3600 / 3926 seconds 38.6
+openai coco features 3926 / 3926 seconds 42.1
+
+openai-COCO-MCQ: extracting crop features:  29%|██▊       | 2/7 [01:40<04:08, 49.80s/it]
+openai-COCO-MCQ: NegSplit decomposition:  29%|██▊       | 2/7 [01:41<04:08, 49.80s/it]  
+
+  negsplit:   0%|          | 0/93 [00:00<?, ?it/s]
+
+  negsplit:   6%|▋         | 6/93 [00:00<00:01, 55.05it/s]
+
+  negsplit:  15%|█▌        | 14/93 [00:00<00:01, 64.18it/s]
+
+  negsplit:  24%|██▎       | 22/93 [00:00<00:01, 69.15it/s]
+
+  negsplit:  32%|███▏      | 30/93 [00:00<00:00, 71.76it/s]
+
+  negsplit:  41%|████      | 38/93 [00:00<00:00, 72.42it/s]
+
+  negsplit:  49%|████▉     | 46/93 [00:00<00:00, 72.90it/s]
+
+  negsplit:  58%|█████▊    | 54/93 [00:00<00:00, 73.15it/s]
+
+  negsplit:  67%|██████▋   | 62/93 [00:00<00:00, 73.72it/s]
+
+  negsplit:  75%|███████▌  | 70/93 [00:00<00:00, 73.52it/s]
+
+  negsplit:  84%|████████▍ | 78/93 [00:01<00:00, 72.56it/s]
+
+  negsplit:  92%|█████████▏| 86/93 [00:01<00:00, 73.33it/s]
+  negsplit: 100%|██████████| 93/93 [00:01<00:00, 72.52it/s]
+
+openai-COCO-MCQ: NegSplit decomposition:  43%|████▎     | 3/7 [01:44<01:54, 28.68s/it]
+openai-COCO-MCQ: plain CLIP scoring:  43%|████▎     | 3/7 [01:44<01:54, 28.68s/it]    
+openai-COCO-MCQ: plain CLIP scoring:  57%|█████▋    | 4/7 [01:49<00:58, 19.46s/it]
+openai-COCO-MCQ: NAES scoring:  57%|█████▋    | 4/7 [01:49<00:58, 19.46s/it]      
+openai-COCO-MCQ: NAES scoring:  71%|███████▏  | 5/7 [01:54<00:28, 14.20s/it]
+openai-COCO-MCQ: fixed-lambda hybrid correction:  71%|███████▏  | 5/7 [01:54<00:28, 14.20s/it]
+openai-COCO-MCQ: fixed-lambda hybrid correction:  86%|████████▌ | 6/7 [01:55<00:09,  9.54s/it]
+openai-COCO-MCQ: computing accuracy:  86%|████████▌ | 6/7 [01:55<00:09,  9.54s/it]            
+openai-COCO-MCQ: computing accuracy: 100%|██████████| 7/7 [01:55<00:00,  6.46s/it]
+openai-COCO-MCQ: computing accuracy: 100%|██████████| 7/7 [01:55<00:00, 16.46s/it]
+
+Saved completed results through openai/coco
+
+openai-VOC-MCQ:   0%|          | 0/7 [00:00<?, ?it/s]
+openai-VOC-MCQ: external calibration:   0%|          | 0/7 [00:01<?, ?it/s]
+openai-VOC-MCQ: external calibration:  14%|█▍        | 1/7 [00:06<00:40,  6.72s/it]
+openai-VOC-MCQ: extracting crop features:  14%|█▍        | 1/7 [00:06<00:40,  6.72s/it]openai voc features 400 / 4951 seconds 4.9
+openai voc features 800 / 4951 seconds 9.1
+openai voc features 1200 / 4951 seconds 13.3
+openai voc features 1600 / 4951 seconds 17.5
+openai voc features 2000 / 4951 seconds 21.8
+openai voc features 2400 / 4951 seconds 26.0
+openai voc features 2800 / 4951 seconds 30.2
+openai voc features 3200 / 4951 seconds 34.4
+openai voc features 3600 / 4951 seconds 38.6
+openai voc features 4000 / 4951 seconds 42.9
+openai voc features 4400 / 4951 seconds 47.1
+openai voc features 4800 / 4951 seconds 51.3
+openai voc features 4951 / 4951 seconds 52.9
+
+openai-VOC-MCQ: extracting crop features:  29%|██▊       | 2/7 [01:05<03:07, 37.50s/it]
+openai-VOC-MCQ: NegSplit decomposition:  29%|██▊       | 2/7 [01:06<03:07, 37.50s/it]  
+
+  negsplit:   0%|          | 0/79 [00:00<?, ?it/s]
+
+  negsplit:   9%|▉         | 7/79 [00:00<00:01, 69.66it/s]
+
+  negsplit:  19%|█▉        | 15/79 [00:00<00:00, 70.96it/s]
+
+  negsplit:  29%|██▉       | 23/79 [00:00<00:00, 68.80it/s]
+
+  negsplit:  39%|███▉      | 31/79 [00:00<00:00, 71.01it/s]
+
+  negsplit:  49%|████▉     | 39/79 [00:00<00:00, 71.65it/s]
+
+  negsplit:  59%|█████▉    | 47/79 [00:00<00:00, 71.75it/s]
+
+  negsplit:  70%|██████▉   | 55/79 [00:00<00:00, 72.90it/s]
+
+  negsplit:  80%|███████▉  | 63/79 [00:00<00:00, 72.19it/s]
+
+  negsplit:  90%|████████▉ | 71/79 [00:00<00:00, 70.93it/s]
+
+  negsplit: 100%|██████████| 79/79 [00:01<00:00, 71.92it/s]
+  negsplit: 100%|██████████| 79/79 [00:01<00:00, 71.50it/s]
+
+openai-VOC-MCQ: NegSplit decomposition:  43%|████▎     | 3/7 [01:08<01:27, 21.82s/it]
+openai-VOC-MCQ: plain CLIP scoring:  43%|████▎     | 3/7 [01:09<01:27, 21.82s/it]    
+openai-VOC-MCQ: plain CLIP scoring:  57%|█████▋    | 4/7 [01:11<00:43, 14.40s/it]
+openai-VOC-MCQ: NAES scoring:  57%|█████▋    | 4/7 [01:11<00:43, 14.40s/it]      
+openai-VOC-MCQ: NAES scoring:  71%|███████▏  | 5/7 [01:14<00:20, 10.18s/it]
+openai-VOC-MCQ: fixed-lambda hybrid correction:  71%|███████▏  | 5/7 [01:14<00:20, 10.18s/it]
+openai-VOC-MCQ: fixed-lambda hybrid correction:  86%|████████▌ | 6/7 [01:14<00:06,  6.83s/it]
+openai-VOC-MCQ: computing accuracy:  86%|████████▌ | 6/7 [01:14<00:06,  6.83s/it]            
+openai-VOC-MCQ: computing accuracy: 100%|██████████| 7/7 [01:15<00:00, 10.72s/it]
+
+Saved completed results through openai/voc
+
+laion-COCO-MCQ:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+laion-COCO-MCQ: external calibration:   0%|          | 0/7 [00:01<?, ?it/s]laion external features 400 / 4184 seconds 4.6
+laion external features 800 / 4184 seconds 8.6
+laion external features 1200 / 4184 seconds 12.6
+laion external features 1600 / 4184 seconds 16.6
+laion external features 2000 / 4184 seconds 20.6
+laion external features 2400 / 4184 seconds 24.6
+laion external features 2800 / 4184 seconds 28.6
+laion external features 3200 / 4184 seconds 32.6
+laion external features 3600 / 4184 seconds 36.6
+laion external features 4000 / 4184 seconds 40.6
+laion external features 4184 / 4184 seconds 42.5
+
+laion-COCO-MCQ: external calibration:  14%|█▍        | 1/7 [00:48<04:49, 48.17s/it]
+laion-COCO-MCQ: extracting crop features:  14%|█▍        | 1/7 [00:48<04:49, 48.17s/it]laion coco features 400 / 3926 seconds 5.5
+laion coco features 800 / 3926 seconds 9.6
+laion coco features 1200 / 3926 seconds 13.7
+laion coco features 1600 / 3926 seconds 17.8
+laion coco features 2000 / 3926 seconds 22.0
+laion coco features 2400 / 3926 seconds 26.0
+laion coco features 2800 / 3926 seconds 30.1
+laion coco features 3200 / 3926 seconds 34.2
+laion coco features 3600 / 3926 seconds 38.4
+laion coco features 3926 / 3926 seconds 41.7
+
+laion-COCO-MCQ: extracting crop features:  29%|██▊       | 2/7 [01:34<03:55, 47.16s/it]
+laion-COCO-MCQ: NegSplit decomposition:  29%|██▊       | 2/7 [01:35<03:55, 47.16s/it]  
+
+  negsplit:   0%|          | 0/93 [00:00<?, ?it/s]
+
+  negsplit:   9%|▊         | 8/93 [00:00<00:01, 71.55it/s]
+
+  negsplit:  17%|█▋        | 16/93 [00:00<00:01, 71.73it/s]
+
+  negsplit:  26%|██▌       | 24/93 [00:00<00:00, 73.74it/s]
+
+  negsplit:  34%|███▍      | 32/93 [00:00<00:00, 74.10it/s]
+
+  negsplit:  43%|████▎     | 40/93 [00:00<00:00, 73.23it/s]
+
+  negsplit:  52%|█████▏    | 48/93 [00:00<00:00, 73.70it/s]
+
+  negsplit:  60%|██████    | 56/93 [00:00<00:00, 74.05it/s]
+
+  negsplit:  69%|██████▉   | 64/93 [00:00<00:00, 74.44it/s]
+
+  negsplit:  77%|███████▋  | 72/93 [00:00<00:00, 73.33it/s]
+
+  negsplit:  86%|████████▌ | 80/93 [00:01<00:00, 72.99it/s]
+
+  negsplit:  95%|█████████▍| 88/93 [00:01<00:00, 73.87it/s]
+  negsplit: 100%|██████████| 93/93 [00:01<00:00, 74.07it/s]
+
+laion-COCO-MCQ: NegSplit decomposition:  43%|████▎     | 3/7 [01:38<01:48, 27.24s/it]
+laion-COCO-MCQ: plain CLIP scoring:  43%|████▎     | 3/7 [01:38<01:48, 27.24s/it]    
+laion-COCO-MCQ: plain CLIP scoring:  57%|█████▋    | 4/7 [01:43<00:55, 18.43s/it]
+laion-COCO-MCQ: NAES scoring:  57%|█████▋    | 4/7 [01:43<00:55, 18.43s/it]      
+laion-COCO-MCQ: NAES scoring:  71%|███████▏  | 5/7 [01:47<00:26, 13.44s/it]
+laion-COCO-MCQ: fixed-lambda hybrid correction:  71%|███████▏  | 5/7 [01:47<00:26, 13.44s/it]
+laion-COCO-MCQ: fixed-lambda hybrid correction:  86%|████████▌ | 6/7 [01:48<00:09,  9.04s/it]
+laion-COCO-MCQ: computing accuracy:  86%|████████▌ | 6/7 [01:48<00:09,  9.04s/it]            
+laion-COCO-MCQ: computing accuracy: 100%|██████████| 7/7 [01:48<00:00,  6.12s/it]
+laion-COCO-MCQ: computing accuracy: 100%|██████████| 7/7 [01:48<00:00, 15.47s/it]
+
+Saved completed results through laion/coco
+
+laion-VOC-MCQ:   0%|          | 0/7 [00:00<?, ?it/s]
+laion-VOC-MCQ: external calibration:   0%|          | 0/7 [00:01<?, ?it/s]
+laion-VOC-MCQ: external calibration:  14%|█▍        | 1/7 [00:06<00:37,  6.17s/it]
+laion-VOC-MCQ: extracting crop features:  14%|█▍        | 1/7 [00:06<00:37,  6.17s/it]laion voc features 400 / 4951 seconds 4.9
+laion voc features 800 / 4951 seconds 8.9
+laion voc features 1200 / 4951 seconds 13.0
+laion voc features 1600 / 4951 seconds 17.1
+laion voc features 2000 / 4951 seconds 21.1
+laion voc features 2400 / 4951 seconds 25.2
+laion voc features 2800 / 4951 seconds 29.3
+laion voc features 3200 / 4951 seconds 33.3
+laion voc features 3600 / 4951 seconds 37.4
+laion voc features 4000 / 4951 seconds 41.4
+laion voc features 4400 / 4951 seconds 45.5
+laion voc features 4800 / 4951 seconds 49.5
+laion voc features 4951 / 4951 seconds 51.0
+
+laion-VOC-MCQ: extracting crop features:  29%|██▊       | 2/7 [01:03<03:00, 36.05s/it]
+laion-VOC-MCQ: NegSplit decomposition:  29%|██▊       | 2/7 [01:03<03:00, 36.05s/it]  
+
+  negsplit:   0%|          | 0/79 [00:00<?, ?it/s]
+
+  negsplit:  10%|█         | 8/79 [00:00<00:01, 70.76it/s]
+
+  negsplit:  20%|██        | 16/79 [00:00<00:00, 71.51it/s]
+
+  negsplit:  30%|███       | 24/79 [00:00<00:00, 69.51it/s]
+
+  negsplit:  41%|████      | 32/79 [00:00<00:00, 71.59it/s]
+
+  negsplit:  51%|█████     | 40/79 [00:00<00:00, 71.69it/s]
+
+  negsplit:  61%|██████    | 48/79 [00:00<00:00, 72.10it/s]
+
+  negsplit:  71%|███████   | 56/79 [00:00<00:00, 73.04it/s]
+
+  negsplit:  81%|████████  | 64/79 [00:00<00:00, 72.26it/s]
+
+  negsplit:  91%|█████████ | 72/79 [00:01<00:00, 71.35it/s]
+  negsplit: 100%|██████████| 79/79 [00:01<00:00, 71.88it/s]
+
+laion-VOC-MCQ: NegSplit decomposition:  43%|████▎     | 3/7 [01:06<01:23, 20.97s/it]
+laion-VOC-MCQ: plain CLIP scoring:  43%|████▎     | 3/7 [01:06<01:23, 20.97s/it]    
+laion-VOC-MCQ: plain CLIP scoring:  57%|█████▋    | 4/7 [01:08<00:41, 13.81s/it]
+laion-VOC-MCQ: NAES scoring:  57%|█████▋    | 4/7 [01:08<00:41, 13.81s/it]      
+laion-VOC-MCQ: NAES scoring:  71%|███████▏  | 5/7 [01:11<00:19,  9.77s/it]
+laion-VOC-MCQ: fixed-lambda hybrid correction:  71%|███████▏  | 5/7 [01:11<00:19,  9.77s/it]
+laion-VOC-MCQ: fixed-lambda hybrid correction:  86%|████████▌ | 6/7 [01:11<00:06,  6.54s/it]
+laion-VOC-MCQ: computing accuracy:  86%|████████▌ | 6/7 [01:11<00:06,  6.54s/it]            
+laion-VOC-MCQ: computing accuracy: 100%|██████████| 7/7 [01:11<00:00, 10.28s/it]
+
+Saved completed results through laion/voc
+
+=== Fresh Table 1 / Table 3 (MCQ accuracy %, checkpoint = <local-path> ===
+backbone  dataset                                method  Pos  Neg.-only  Hyb  Overall    n
+  openai COCO-MCQ                 Plain CLIP (measured) 69.1        6.8 39.2     39.2 5914
+  openai COCO-MCQ Ours (1) NAES independent, lambda=0.3 76.8       68.1 65.7     70.3 5914
+  openai COCO-MCQ Ours (2) NAES conditioned, lambda=0.3 76.6       84.4 75.5     78.7 5914
+  openai  VOC-MCQ                 Plain CLIP (measured) 82.7        3.3 58.9     38.7 5031
+  openai  VOC-MCQ Ours (1) NAES independent, lambda=0.3 88.7       71.3 87.9     81.0 5031
+  openai  VOC-MCQ Ours (2) NAES conditioned, lambda=0.3 86.4       94.2 90.4     91.5 5031
+   laion COCO-MCQ                 Plain CLIP (measured) 44.5       14.0 14.8     24.8 5914
+   laion COCO-MCQ Ours (1) NAES independent, lambda=0.3 78.2       73.2 72.2     74.6 5914
+   laion COCO-MCQ Ours (2) NAES conditioned, lambda=0.3 80.8       87.8 79.1     82.4 5914
+   laion  VOC-MCQ                 Plain CLIP (measured) 66.3        5.4 37.0     27.6 5031
+   laion  VOC-MCQ Ours (1) NAES independent, lambda=0.3 90.5       69.7 89.7     81.4 5031
+   laion  VOC-MCQ Ours (2) NAES conditioned, lambda=0.3 90.6       95.8 91.1     93.0 5031
+
+Wrote <local-path>

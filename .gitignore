@@ -21,3 +21,6 @@ __pycache__/
 *.log
 logs_*.txt
 /docs/DEVELOPMENT_NOTES.md
+
+# Curated main evaluation logs are intentionally published.
+!/results/main/*.log

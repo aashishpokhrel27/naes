@@ -5,9 +5,9 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ['scripts', 'pipeline', 'retrieval', 'coco_detector_correction',
-               'decomposer', 'final_results', 'negsplit', 'valse_negrefcocog', 'configs', 'docs', 'tests']
+               'decomposer', 'final_results', 'results', 'negsplit', 'valse_negrefcocog', 'configs', 'docs', 'tests']
 FILES = ['README.md', 'requirements.txt', 'requirements-tested.txt', 'reproduction.env.example', '.gitignore']
-SUFFIXES = {'.py', '.sh', '.json', '.csv', '.md', '.txt'}
+SUFFIXES = {'.py', '.sh', '.json', '.csv', '.md', '.txt', '.log'}
 EXCLUDED = {'__pycache__', 'checkpoints', 'cache', 'outputs', '.git', '.pytest_cache'}
 
 
@@ -28,7 +28,7 @@ def main():
                 continue
             if p.is_symlink():
                 raise ValueError(f'Unexpected source symlink: {relative}')
-            if relative == Path('docs/DEVELOPMENT_NOTES.md') or p.name.startswith('logs_') or p.suffix == '.log':
+            if relative == Path('docs/DEVELOPMENT_NOTES.md') or p.name.startswith('logs_') or (p.suffix == '.log' and relative.parts[:2] != ('results', 'main')):
                 continue
             if p.is_file() and p.suffix in SUFFIXES:
                 sources.append((p, relative))

@@ -1,0 +1,42 @@
+{
+  "description": "Existing clean-copy main evaluation. CSV values unchanged; logs redact local paths/usernames and terminal escapes.",
+  "manuscript_sha256": "fce8800eacba8586f80b9a327a72fa1b125283aca9eac2f957fa43fff62c78c9",
+  "files": [
+    {
+      "source": "mcq/run.log",
+      "source_sha256": "d66d317015a43de68db88f16c460896b84e83dd8d7a15c6b9e678030475ea8be",
+      "published": "mcq.log",
+      "published_sha256": "b86cfee15f63ab150ec28a3bc7c6b2bcd15a9189a383ac428387eccd41a80052"
+    },
+    {
+      "source": "retrieval/openai.log",
+      "source_sha256": "ecd254d4c1f13c24bf96d703925d4f734a782991ac6b1fede93a442c602f49c3",
+      "published": "retrieval_openai.log",
+      "published_sha256": "f731cb00342ef0d34116f8fb66a5f2b9329a15a78a1acf1f0e4e69da6070fb26"
+    },
+    {
+      "source": "retrieval/laion.log",
+      "source_sha256": "975c44d7a379f853755640c7d5a0b00f25d7084cd740cbbfa7802d1f7cf3a84b",
+      "published": "retrieval_laion.log",
+      "published_sha256": "6da99165dda4bb15380fea44fe8b98becbac9a89ac1ee09e8ab1111b70ad4416"
+    },
+    {
+      "source": "mcq/fresh_table1_table3.csv",
+      "source_sha256": "2eb152bb032ef8725b6fe02b4066e7affbbf517c55f7794baadb318bbc4ed95c",
+      "published": "mcq.csv",
+      "published_sha256": "2eb152bb032ef8725b6fe02b4066e7affbbf517c55f7794baadb318bbc4ed95c"
+    },
+    {
+      "source": "retrieval/openai/summary.csv",
+      "source_sha256": "bbdfe045ca70051ea631906bb0a4e8360a358fe5b7abc33d582129c856f69208",
+      "published": "retrieval_openai.csv",
+      "published_sha256": "bbdfe045ca70051ea631906bb0a4e8360a358fe5b7abc33d582129c856f69208"
+    },
+    {
+      "source": "retrieval/laion/summary.csv",
+      "source_sha256": "99319f8e7cb946fe4d2672809eaafa05c5b4cd8ce8e8b2f098a12c43a0d28b96",
+      "published": "retrieval_laion.csv",
+      "published_sha256": "99319f8e7cb946fe4d2672809eaafa05c5b4cd8ce8e8b2f098a12c43a0d28b96"
+    }
+  ]
+}

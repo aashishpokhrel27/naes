@@ -129,3 +129,10 @@ and R@5. Detailed stage options are in [docs/](docs/).
 Small numerical differences can occur between environments. The clean-copy
 main evaluation completed successfully in the recorded environment; this does
 not guarantee bit-for-bit equality with every manuscript value.
+
+## Recorded main results
+
+See [the measured main-table logs and CSVs](results/main/README.md) for the
+clean-copy run and its [cell-by-cell manuscript comparison](results/main/comparison/comparison.md).
+These retain the actual computed values. Some cells differ from the manuscript
+by 0.1 percentage point at displayed precision.
