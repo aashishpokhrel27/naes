@@ -5,8 +5,6 @@
 /checkpoints/
 /negsplit/checkpoints/
 /.aws/
-/.codex/
-/.agents/
 .env
 .env.local
 __pycache__/
