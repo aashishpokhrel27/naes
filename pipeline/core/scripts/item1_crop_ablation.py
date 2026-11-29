@@ -40,7 +40,7 @@ import torch
 
 import contextual_step1_eval as b
 import presence_calibration_factorial as pcf
-from ecpr_review_controls import encode, metadata, score
+from naes_review_controls import encode, metadata, score
 from research_next import load, external, calibrated_evidence
 from research_next_features import extract, evidence, grounded_vectors
 from mcq_hybrid_pool_backbones import ROUTE
@@ -49,7 +49,7 @@ from order_neutral_eval import metrics as om_metrics, correctness, smoke_checks
 from mcq_held_out_minimal import resolve, A_TEMPLATES_EXT, _wrap
 from laion2b_mcq_ensemble import texts_for
 from ktn_paper_control import concept_features
-from ecpr_design_control_fixed_lambda import pool_center
+from naes_design_control_fixed_lambda import pool_center
 from paper_protocol import (CALIBRATION, global_reference, fixed_mcq_correction,
                             paired_cluster_interval, require_inputs, checkpoint_inputs,
                             runtime_metadata, file_sha256)

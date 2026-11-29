@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import torch
 import contextual_step1_eval as b
-from ecpr_review_controls import score as ecpr_score
-from fixed_lambda_post_ecpr import fixed_after_ecpr
+from naes_review_controls import score as naes_score
+from fixed_lambda_post_naes import fixed_after_naes
 from research_next import calibrated_evidence
 
 ISSUE=b.ISSUE
@@ -38,15 +38,15 @@ def load_matched(ds):
     kinds=np.asarray(inp['kinds']);pos,neg=inp['pos'],inp['neg'];c=float(inp['boundary'])
     if os.environ.get('NEGATION_OPENAI_GLOBAL_C'):
         c=float(os.environ['NEGATION_OPENAI_GLOBAL_C'])
-    stand_replay=ecpr_score(native,kinds,pos,neg,objects,refs['threshold'],'standalone')
-    pool_replay=ecpr_score(native,kinds,pos,neg,objects,refs['threshold'],'current')
+    stand_replay=naes_score(native,kinds,pos,neg,objects,refs['threshold'],'standalone')
+    pool_replay=naes_score(native,kinds,pos,neg,objects,refs['threshold'],'current')
     err_stand=float(np.max(np.abs(stand_replay-stand_base)))
     err_pool=float(np.max(np.abs(pool_replay-pool_base)))
     if max(err_stand,err_pool)>3e-6:
         raise AssertionError((ds,'NAES baseline replay mismatch',err_stand,err_pool))
     fold=np.load(PRIOR/f'scratch_{ds}_scores.npz')['fold']
-    stand=fixed_after_ecpr(stand_base,inp['denied_evidence'],fold,ds,'standalone',c)
-    pool=fixed_after_ecpr(pool_base,inp['denied_evidence'],fold,ds,'pool',c)
+    stand=fixed_after_naes(stand_base,inp['denied_evidence'],fold,ds,'standalone',c)
+    pool=fixed_after_naes(pool_base,inp['denied_evidence'],fold,ds,'pool',c)
     expected_stand=np.load(FIXED/f'openai_scratch_{ds}_standalone.npz')['scores']
     expected_pool=np.load(FIXED/f'openai_scratch_{ds}_pool.npz')['scores']
     err_fixed_stand=float(np.max(np.abs(stand-expected_stand)))

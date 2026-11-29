@@ -11,11 +11,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 import contextual_step1_eval as b
-from standalone_bare_ecpr_eval import annotation_objects
+from standalone_bare_naes_eval import annotation_objects
 from presence_calibration_factorial import clip_model
 from step2_exclusion_eval import _wrap, A_TEMPLATES_EXT
 sys.path.insert(0, str(b.ROOT))
-from final_results.bare_ecpr import correct_bare_ecpr
+from final_results.bare_naes import correct_bare_naes
 sys.path.insert(0, str(b.ROOT/'negsplit'))
 from negsplit import load_negsplit, parse_captions
 EPS=1e-6
@@ -37,9 +37,9 @@ def score(native, kinds, pos, neg, objects, boundary, variant='current'):
         if variant=='standalone':
             for j in range(4):
                 if t[j]=='pure_negative':
-                    out[q,:,j]=correct_bare_ecpr(a[:,j:j+1],[t[j]],[p[j]],[nn[j]],dict(enumerate(obj)),boundary)[0][:,0]
+                    out[q,:,j]=correct_bare_naes(a[:,j:j+1],[t[j]],[p[j]],[nn[j]],dict(enumerate(obj)),boundary)[0][:,0]
             continue
-        baseline,routes=correct_bare_ecpr(a,t,p,nn,dict(enumerate(obj)),boundary)
+        baseline,routes=correct_bare_naes(a,t,p,nn,dict(enumerate(obj)),boundary)
         out[q]=baseline
         if variant=='current':continue
         ids=sorted({k for g in p+nn for k in g})
@@ -93,13 +93,13 @@ def main():
     ap.add_argument('--device',default='cuda');ap.add_argument('--seeds',type=int,nargs='+',default=[11,23,37,53,71])
     ap.add_argument('--out-dir')
     ap.add_argument('--boundary-override',type=float,default=None,
-                    help='use this CLIP boundary instead of the cached standalone_bare_ecpr/calibration.json value')
+                    help='use this CLIP boundary instead of the cached standalone_bare_naes/calibration.json value')
     ap.add_argument('--force-recompute',action='store_true',
                     help='ignore native_text_features.pt cache and re-encode text with CLIP fresh, overwriting it')
     args=ap.parse_args();ds=args.dataset
     if args.device=='cuda' and not torch.cuda.is_available():raise RuntimeError('GPU requested but unavailable')
     torch.set_num_threads(4)
-    out=Path(args.out_dir) if args.out_dir else b.ISSUE/f'outputs/ecpr_review_controls/{ds}'
+    out=Path(args.out_dir) if args.out_dir else b.ISSUE/f'outputs/naes_review_controls/{ds}'
     out.mkdir(parents=True,exist_ok=True)
     (out/'COMPLETE').unlink(missing_ok=True)
     d=torch.load(b.ISSUE/f'outputs/step2_exclusion/{ds}_score_inputs.pt',weights_only=True)
@@ -114,7 +114,7 @@ def main():
     assert len(images)==len(paths)
     concepts=torch.load(b.ISSUE/'outputs/presence_calibration_factorial/concept_features.pt',weights_only=True)
     all_objects=(images@concepts.T).numpy();objects=all_objects[qi]
-    boundary=args.boundary_override if args.boundary_override is not None else json.loads((b.ISSUE/'outputs/standalone_bare_ecpr/calibration.json').read_text())['global_clip_saved_logistic']['threshold']
+    boundary=args.boundary_override if args.boundary_override is not None else json.loads((b.ISSUE/'outputs/standalone_bare_naes/calibration.json').read_text())['global_clip_saved_logistic']['threshold']
     kinds,pos,neg=metadata(rows)
     masks={'full':np.ones(n,bool)}
     for fold in range(5):
@@ -146,11 +146,11 @@ def main():
         b.write(out/'metrics.csv',results)
         print(ds,experiment,variant,seed,results[-6] if len(results)>=6 else results[-1],flush=True)
     record('baseline','current',base_views)
-    prior=json.loads((b.ISSUE/'outputs/combined_bare_ecpr/metadata.json').read_text())
+    prior=json.loads((b.ISSUE/'outputs/combined_bare_naes/metadata.json').read_text())
     # Compare numeric aggregate to recorded current router (not pool-only historical reference).
     import csv
-    reference=list(csv.DictReader((b.ISSUE/'outputs/combined_bare_ecpr/metrics.csv').open()))
-    expected=next(float(r['accuracy']) for r in reference if r['dataset']==ds and r['method']=='combined_bare_ecpr' and r['population']=='full')
+    reference=list(csv.DictReader((b.ISSUE/'outputs/combined_bare_naes/metrics.csv').open()))
+    expected=next(float(r['accuracy']) for r in reference if r['dataset']==ds and r['method']=='combined_bare_naes' and r['population']=='full')
     if args.boundary_override is None:
         assert abs(100*(base_pred==gt).mean()-expected)<1e-7
     else:

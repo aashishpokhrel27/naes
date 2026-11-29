@@ -1,6 +1,6 @@
 """COCO-MCQ / VOC2007-MCQ with the LAION-2B ViT-B/32 backbone, frozen NegSplit and NAES.
 
-Mirrors mcq_boundary_sweep_balanced.py (same rows, same NegSplit re-parse, same ecpr_review_controls
+Mirrors mcq_boundary_sweep_balanced.py (same rows, same NegSplit re-parse, same naes_review_controls
 score(), same rank_predict) with exactly two changes: the CLIP backbone is laion2b_backbone.clip_model,
 and the image/concept features are recomputed with it (cached under outputs/laion2b/cache/).
 
@@ -24,7 +24,7 @@ from PIL import Image
 
 import contextual_step1_eval as b
 import laion2b_backbone as lb
-from ecpr_review_controls import encode, metadata, native_texts, score
+from naes_review_controls import encode, metadata, native_texts, score
 from mcq_held_out_minimal import resolve
 from presence_calibration_factorial import NEAT
 
@@ -126,8 +126,8 @@ def main():
 
         record('plain_clip', '--', float('nan'), plain)
         for name, bval in boundaries.items():
-            record('standalone_ecpr', name, bval, b.rank_predict(score(native, kinds, pos, neg, objects, bval, 'standalone')))
-            record('candidate_conditioned_ecpr', name, bval, b.rank_predict(score(native, kinds, pos, neg, objects, bval)))
+            record('standalone_naes', name, bval, b.rank_predict(score(native, kinds, pos, neg, objects, bval, 'standalone')))
+            record('candidate_conditioned_naes', name, bval, b.rank_predict(score(native, kinds, pos, neg, objects, bval)))
         print(ds, 'done', flush=True)
 
     df = pd.DataFrame(records)

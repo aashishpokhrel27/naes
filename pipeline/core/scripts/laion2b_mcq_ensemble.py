@@ -31,7 +31,7 @@ import torch
 
 import contextual_step1_eval as b
 import laion2b_backbone as lb
-from ecpr_review_controls import encode, metadata, native_texts, score
+from naes_review_controls import encode, metadata, native_texts, score
 from laion2b_mcq import ROUTE, image_features
 from mcq_held_out_minimal import A_TEMPLATES_EXT, _wrap, resolve
 from presence_calibration_factorial import NEAT

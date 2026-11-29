@@ -35,7 +35,7 @@ import torch
 
 import contextual_step1_eval as b
 import laion2b_backbone as lb
-from ecpr_review_controls import encode, metadata, native_texts, score
+from naes_review_controls import encode, metadata, native_texts, score
 from laion2b_mcq import ROUTE, image_features, owlv2_boundary
 from mcq_held_out_minimal import resolve
 from presence_calibration_factorial import NEAT
@@ -136,13 +136,13 @@ def main():
         kfold_dir = b.ROOT / f'coco_detector_correction/{ds}_mcq_kfold_5'
         allq = np.ones(n, bool)
         for bname, c in boundaries.items():
-            ecpr_views = score(native, kinds, pos, neg, objects, c, variant)  # no hybrid correction
-            base_pred = b.rank_predict(ecpr_views)
+            naes_views = score(native, kinds, pos, neg, objects, c, variant)  # no hybrid correction
+            base_pred = b.rank_predict(naes_views)
             print(f'{ds} [{bname}, c={c:.4f}] {args.base} NAES, no hybrid correction, full-set accuracy {accuracy(base_pred, gt, allq):.2f}', flush=True)
 
             def views_for(order, lam, mu_a, sd_a):
                 if order == 'post':
-                    return apply_hybrid(ecpr_views, e_arr, lam, mu_a, sd_a, c)
+                    return apply_hybrid(naes_views, e_arr, lam, mu_a, sd_a, c)
                 return score(apply_hybrid(native, e_arr, lam, mu_a, sd_a, c), kinds, pos, neg, objects, c, variant)
 
             for order in orders:

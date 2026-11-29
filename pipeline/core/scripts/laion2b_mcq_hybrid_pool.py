@@ -11,7 +11,7 @@ pool-standardized score for the other candidates. Nothing is fitted; the base is
   fuse_all_view            native views kept; a third view ranks every candidate by its pool-standardized score
 
 Questions where the pool target is undefined (fewer than two distinct resolved concepts, or no spread in the claims)
-keep their base scores in every variant. The target is the same quantity correct_bare_ecpr uses; it is asserted equal
+keep their base scores in every variant. The target is the same quantity correct_bare_naes uses; it is asserted equal
 to NAES's own output on negation-only candidates.
 
   python laion2b_mcq_hybrid_pool.py --checkpoint ../../negsplit/checkpoints/negsplit-scratch --tag scratch
@@ -29,7 +29,7 @@ import torch
 
 import contextual_step1_eval as b
 import laion2b_backbone as lb
-from ecpr_review_controls import encode, metadata, score
+from naes_review_controls import encode, metadata, score
 from laion2b_mcq import ROUTE, image_features
 from laion2b_mcq_ensemble import texts_for
 from mcq_held_out_minimal import resolve
@@ -111,12 +111,12 @@ def main():
 
         tf = encode(texts_for(rows, 2, 'positive'), model, tok, device).reshape(n, 4, 2, -1).permute(0, 2, 1, 3)
         native = (tf * images[qi, None, None, :]).sum(-1).numpy()
-        ecpr = score(native, kinds, pos, neg, objects, c)
+        naes = score(native, kinds, pos, neg, objects, c)
         target, valid = pool_targets(native, kinds, pos, neg, objects)
 
         # the pool target must equal NAES's own output on resolved negation-only candidates
         bare = (kinds == 'pure_negative') & valid[:, None] & np.array([[len(neg[q][j]) > 0 for j in range(4)] for q in range(n)])
-        worst = float(np.nanmax(np.abs(np.where(bare[:, None, :], target - ecpr, 0.0))))
+        worst = float(np.nanmax(np.abs(np.where(bare[:, None, :], target - naes, 0.0))))
         print(f'{ds}: pool target defined for {int(valid.sum())}/{n} questions; max |target - NAES| on negation-only = {worst:.2e}', flush=True)
         assert worst < 1e-5
 
@@ -124,13 +124,13 @@ def main():
         nonneg = (kinds != 'pure_negative') & valid[:, None]
         everyone = np.broadcast_to(valid[:, None], (n, 4))
         variants = {
-            'base_K2_positive': ecpr,
-            'replace_hybrid': np.where(hyb[:, None, :], target, ecpr),
-            'replace_hybrid_positive': np.where(nonneg[:, None, :], target, ecpr),
-            'fuse_hybrid_view': np.concatenate([ecpr, np.where(hyb[:, None, :], target, ecpr).mean(1, keepdims=True)], axis=1),
-            'fuse_all_view': np.concatenate([ecpr, np.where(everyone[:, None, :], target, ecpr).mean(1, keepdims=True)], axis=1),
+            'base_K2_positive': naes,
+            'replace_hybrid': np.where(hyb[:, None, :], target, naes),
+            'replace_hybrid_positive': np.where(nonneg[:, None, :], target, naes),
+            'fuse_hybrid_view': np.concatenate([naes, np.where(hyb[:, None, :], target, naes).mean(1, keepdims=True)], axis=1),
+            'fuse_all_view': np.concatenate([naes, np.where(everyone[:, None, :], target, naes).mean(1, keepdims=True)], axis=1),
         }
-        base = b.rank_predict(ecpr)
+        base = b.rank_predict(naes)
         for name, views in variants.items():
             pred = b.rank_predict(views)
             rec = dict(dataset=ds, variant=name, overall=acc(pred, gt, allq))

@@ -7,7 +7,7 @@ import torch
 import torch.nn.functional as F
 import contextual_step1_eval as b
 import presence_calibration_factorial as pcf
-from ecpr_review_controls import encode,metadata,score
+from naes_review_controls import encode,metadata,score
 from laion2b_mcq_ensemble import texts_for
 from mcq_hybrid_pool_backbones import ROUTE
 from negsplit import load_negsplit,parse_captions

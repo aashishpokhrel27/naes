@@ -9,7 +9,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 import contextual_step1_eval as b
-from ecpr_review_controls import encode
+from naes_review_controls import encode
 
 CUES={'no','not','without','nothing','nowhere','none','never','absent','missing','free of'}
 GENERIC={'image','photo','picture','sight','absence'}

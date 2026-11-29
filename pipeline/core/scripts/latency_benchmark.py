@@ -60,7 +60,7 @@ sys.path.insert(0, str(HERE))
 
 import contextual_step1_eval as b
 import presence_calibration_factorial as pcf
-from ecpr_review_controls import encode, metadata, score as ecpr_score
+from naes_review_controls import encode, metadata, score as naes_score
 from research_next import external, calibrated_evidence
 from research_next_features import extract, grounded_vectors
 from mcq_hybrid_pool_backbones import ROUTE
@@ -174,7 +174,7 @@ def mcq_latency(args, model, prep, tok, ns, nt, concepts, fits, reference):
                         feature = dict(crops=vec[:14].half()[None].cpu(), flip=F.normalize(vec[0] + vec[-1], dim=0).cpu()[None])
                         gv = grounded_vectors(feature, np.zeros(4, dtype=int), pp, concepts, float(model.logit_scale.exp()), 'crops', args.device)
                         native = (tf * gv[:, None, :]).sum(-1).permute(1, 0).numpy()[None]
-                        base = ecpr_score(native, kinds, pos, neg, obj[None], boundary, 'current')
+                        base = naes_score(native, kinds, pos, neg, obj[None], boundary, 'current')
                         phrases = [(p.get('neg_obj') or '').strip() if p['route'] == 'hybrid' else '' for p in parsed]
                         uniq = list(dict.fromkeys(x for x in phrases if x))
                         denied = np.full((1, 4), np.nan)

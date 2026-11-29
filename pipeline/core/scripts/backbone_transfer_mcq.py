@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import contextual_step1_eval as b
 import presence_calibration_factorial as pcf
-from ecpr_review_controls import encode, metadata, score
+from naes_review_controls import encode, metadata, score
 from laion2b_mcq_ensemble import texts_for
 from laion2b_mcq_hybrid import apply_hybrid
 from mcq_paper_hybrid_grounded import folds_for
@@ -266,7 +266,7 @@ def main():
         raw_score = (raw_text * feat['original'][qi]).sum(-1).reshape(n, 4)
         baseline = np.repeat(raw_score[:, None, :], 2, axis=1)
 
-        ecpr = score(native, kinds, pos, neg, object_evidence, reference['threshold'], 'current')
+        naes = score(native, kinds, pos, neg, object_evidence, reference['threshold'], 'current')
         phrases = [(p.get('neg_obj') or '').strip() if p['route'] == 'hybrid' else '' for p in parsed]
         unique_phrases = list(dict.fromkeys(x for x in phrases if x))
         phrase_id = {p: i for i, p in enumerate(unique_phrases)}
@@ -276,7 +276,7 @@ def main():
         fold = folds_for(ds, [rows[q*4]['image_path'] for q in range(n)])
         gt = np.asarray([r['correct_answer'] for r in rows[::4]], dtype=int)
         types = np.asarray([r['correct_answer_template'] for r in rows[::4]])
-        corrected, gate_records = fixed_mcq_correction(ecpr, native, denied, fold, global_fit['threshold'])
+        corrected, gate_records = fixed_mcq_correction(naes, native, denied, fold, global_fit['threshold'])
         pd.DataFrame(gate_records).to_csv(dest / f'{ds}_gate_moments.csv', index=False)
 
         for name, values in [('plain_clip', baseline), ('current_correction', corrected)]:

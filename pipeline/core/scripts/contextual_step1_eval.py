@@ -142,7 +142,7 @@ def mcq(concepts):
             for k, i in enumerate(pn):
                 v[i // 4, :, i % 4] = reflected[k]
             floored = np.where(floor_mask[:, None, :], lo, v)
-            for name, view in [('original_step1', v), ('original_ecpr', floored)]:
+            for name, view in [('original_step1', v), ('original_naes', floored)]:
                 pred = rank_predict(view)
                 results.append(dict(dataset=ds, fold=fold, variant=name, lambda_value='',
                                     val_accuracy=100 * (pred[val] == gt[val]).mean(),

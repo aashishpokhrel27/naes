@@ -28,7 +28,7 @@ import pandas as pd
 import torch
 
 import contextual_step1_eval as b
-from ecpr_review_controls import encode, metadata, native_texts, score
+from naes_review_controls import encode, metadata, native_texts, score
 from laion2b_mcq_ensemble import texts_for
 from laion2b_mcq_hybrid_pool import acc, pool_targets
 
@@ -130,15 +130,15 @@ def main():
         for base_name, texts in [('paper_native', native_texts(rows)), ('K2_positive', texts_for(rows, 2, 'positive'))]:
             tf = encode(texts, model, tok, device).reshape(n, 4, 2, -1).permute(0, 2, 1, 3)
             native = (tf * images[qi, None, None, :]).sum(-1).numpy()
-            ecpr = score(native, kinds, pos, neg, objects, c)
+            naes = score(native, kinds, pos, neg, objects, c)
             target, valid = pool_targets(native, kinds, pos, neg, objects)
             bare = (kinds == 'pure_negative') & valid[:, None] & np.array([[len(neg[q][j]) > 0 for j in range(4)] for q in range(n)])
-            worst = float(np.nanmax(np.abs(np.where(bare[:, None, :], target - ecpr, 0.0))))
+            worst = float(np.nanmax(np.abs(np.where(bare[:, None, :], target - naes, 0.0))))
             assert worst < 1e-5, f'pool target differs from NAES output ({worst})'
             hyb = (kinds == 'hybrid') & valid[:, None]
-            base_pred = b.rank_predict(ecpr)
-            new_pred = b.rank_predict(np.where(hyb[:, None, :], target, ecpr))
-            for variant, pred in [('adopted_ecpr', base_pred), ('replace_hybrid', new_pred)]:
+            base_pred = b.rank_predict(naes)
+            new_pred = b.rank_predict(np.where(hyb[:, None, :], target, naes))
+            for variant, pred in [('adopted_naes', base_pred), ('replace_hybrid', new_pred)]:
                 rec = dict(backbone=args.backbone, checkpoint=args.tag, dataset=ds, base=base_name, variant=variant,
                            overall=acc(pred, gt, allq))
                 for t in ['positive', 'negative', 'hybrid']:

@@ -8,7 +8,7 @@ Candidate claims are reference evidence only; their scores are never replaced.
 import numpy as np
 
 
-def correct_bare_ecpr(native_views, candidate_types, affirmed, negated,
+def correct_bare_naes(native_views, candidate_types, affirmed, negated,
                       object_scores, boundary, *, epsilon=1e-6):
     """Return corrected [views, candidates] scores and the chosen route.
 

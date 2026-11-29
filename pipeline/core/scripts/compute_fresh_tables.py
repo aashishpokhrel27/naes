@@ -39,7 +39,7 @@ from tqdm import tqdm
 
 import contextual_step1_eval as b
 import presence_calibration_factorial as pcf
-from ecpr_review_controls import encode, metadata, score
+from naes_review_controls import encode, metadata, score
 from research_next import load, external, calibrated_evidence
 from research_next_features import extract, evidence, grounded_vectors
 from mcq_hybrid_pool_backbones import ROUTE

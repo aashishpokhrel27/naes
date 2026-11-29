@@ -14,7 +14,7 @@ import torch
 
 import contextual_step1_eval as base
 
-OUT = base.ISSUE / 'outputs/standalone_bare_ecpr'
+OUT = base.ISSUE / 'outputs/standalone_bare_naes'
 EXT = base.ISSUE / 'outputs/presence_calibration_factorial'
 EPS = 1e-6
 

@@ -15,13 +15,13 @@ import pandas as pd
 import torch
 
 import contextual_step1_eval as b
-from fixed_lambda_post_ecpr import fixed_after_ecpr
-from ecpr_review_controls import score as ecpr_score
+from fixed_lambda_post_naes import fixed_after_naes
+from naes_review_controls import score as naes_score
 from research_next import calibrated_evidence
 
 ISSUE = b.ISSUE
 ROOT = b.ROOT
-OUT = ISSUE / 'outputs/ecpr_design_control_fixed_lambda'
+OUT = ISSUE / 'outputs/naes_design_control_fixed_lambda'
 SOURCE = ISSUE / 'outputs/poolfree_research/openai_scratch/inputs'
 REF = ISSUE / 'outputs/research_next/openai/grounded_reference'
 RESEARCH = ISSUE / 'outputs/research_next/openai'
@@ -99,15 +99,15 @@ def main():
         # standalone and candidate-conditioned score tensors.
         native = np.load(RESEARCH / f'scratch/{ds}_scores.npz')['affirm_crops_native']
         kinds, pos, neg = np.asarray(inp['kinds']), inp['pos'], inp['neg']
-        replay_stand = ecpr_score(native, kinds, pos, neg, objects, reference['threshold'], 'standalone')
-        replay_pool = ecpr_score(native, kinds, pos, neg, objects, reference['threshold'], 'current')
+        replay_stand = naes_score(native, kinds, pos, neg, objects, reference['threshold'], 'standalone')
+        replay_pool = naes_score(native, kinds, pos, neg, objects, reference['threshold'], 'current')
         base_err_stand = float(np.max(np.abs(replay_stand - stand_base)))
         base_err_pool = float(np.max(np.abs(replay_pool - pool_base)))
         if max(base_err_stand, base_err_pool) > 3e-6:
             raise AssertionError((ds, 'NAES base replay failed', base_err_stand, base_err_pool))
 
-        stand = fixed_after_ecpr(stand_base, evidence, fold_ids, ds, 'standalone', c)
-        candidate = fixed_after_ecpr(pool_base, evidence, fold_ids, ds, 'pool', c)
+        stand = fixed_after_naes(stand_base, evidence, fold_ids, ds, 'standalone', c)
+        candidate = fixed_after_naes(pool_base, evidence, fold_ids, ds, 'pool', c)
         # Replay the official current-method endpoints exactly before deriving
         # the intermediate control.
         official_stand = np.load(FINAL / f'openai_scratch_{ds}_standalone.npz')
@@ -134,7 +134,7 @@ def main():
                     continue
                 step2_base[q, :, j] = h + min(h - float(objects[q, k]) for k in denied)
                 reflected += 1
-        step2 = fixed_after_ecpr(step2_base, evidence, fold_ids, ds, 'pool', c)
+        step2 = fixed_after_naes(step2_base, evidence, fold_ids, ds, 'pool', c)
 
         scores = {'standalone': stand, 'pool_centered': step2, 'candidate_conditioned': candidate}
         acc = {name: uniform_question_accuracy(s, gt) for name, s in scores.items()}

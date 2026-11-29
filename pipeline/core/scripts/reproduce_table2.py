@@ -1,7 +1,7 @@
 """Reproduce Table 2 (tab:mcq) numbers for OpenAI CLIP / scratch decomposer,
 entirely from the cached arrays shipped in release_package/cache -- no raw
 COCO/VOC images needed. Averages accuracy over all 24 option permutations,
-matching the paper's evaluation protocol (ecpr_review_controls.PERMS).
+matching the paper's evaluation protocol (naes_review_controls.PERMS).
 
 Shows one persistent progress bar per (dataset, scoring variant) pair,
 advancing one step per MCQ question, so the log records real per-question

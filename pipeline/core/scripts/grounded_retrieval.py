@@ -21,7 +21,7 @@ import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 
 import contextual_step1_eval as b
-from ecpr_review_controls import encode
+from naes_review_controls import encode
 from localized_reflection import crops
 from presence_calibration_factorial import NEAT
 from research_next import load

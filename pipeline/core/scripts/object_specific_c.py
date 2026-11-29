@@ -86,7 +86,7 @@ def correct(views,kinds,neg,objects,global_c,object_c,method):
 def legacy_hybrid(d,backbone,tag,ds):
     native,e=d['native'],d['denied_evidence'];gt=d['gt'];eligible=np.isfinite(e)
     records=pd.read_csv(pcf.ISSUE/f'outputs/mcq_full_stack/{backbone}_{tag}/folds.csv')
-    records=records[(records.dataset==ds)&(records.ecpr=='standalone')&(records.order=='post')]
+    records=records[(records.dataset==ds)&(records.naes=='standalone')&(records.order=='post')]
     assert len(records)==5
     out=np.full(native.shape,np.nan,dtype=np.float64);seen=np.zeros(len(native),int)
     for row in records.itertuples():
