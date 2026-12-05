@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="NAES: Negation-Aware Evidence Scoring — a training-free method that makes frozen CLIP models respect negation by reusing their stronger affirmative matching.">
+  <meta name="keywords" content="negation, vision-language models, CLIP, training-free, image retrieval, multiple-choice evaluation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Negation Through Affirmation: Leveraging Positive Evidence in Vision-Language Models</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <link rel="icon" href="static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Negation Through Affirmation: Leveraging Positive Evidence in
+            Vision-Language Models</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://github.com/aashishpokhrel27">Aashish Pokhrel</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              Tejas Anvekar<sup>2</sup>,
+            </span>
+            <span class="author-block">
+              Vivek Gupta<sup>2</sup>,
+            </span>
+            <span class="author-block">
+              Shivanand Venkanna Sheshappanavar<sup>1</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University of Wyoming,</span>
+            <span class="author-block"><sup>2</sup>Arizona State University</span>
+          </div>
+
+          <div class="is-size-6 publication-venue">Preprint — under review</div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF -->
+              <span class="link-block">
+                <a href="https://github.com/aashishpokhrel27/naes" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv -->
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv (coming soon)</span>
+                </a>
+              </span>
+              <!-- Code -->
+              <span class="link-block">
+                <a href="https://github.com/aashishpokhrel27/naes" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- BibTeX -->
+              <span class="link-block">
+                <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-quote-right"></i></span>
+                  <span>BibTeX</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="results-figure">
+        <img src="static/images/teaser.jpg" alt="Qualitative examples of negation-aware retrieval and MCQ selection" width="100%">
+      </div>
+      <h2 class="subtitle has-text-centered caption">
+        Plain CLIP matches whatever a caption <em>mentions</em>, negated or not: asked to retrieve images for a
+        caption that negates "giraffe," its top-4 results all contain a giraffe, and on a multiple-choice question
+        it picks the option affirming the object actually shown. NAES reformulates each negated description as an
+        affirmative query over the denied object and uses that evidence correctly in both settings.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="columns is-mobile is-multiline has-text-centered">
+          <div class="column stat-box">
+            <div class="stat-number">39.3% &rarr; 78.7%</div>
+            <div class="stat-label">COCO-MCQ accuracy<br>(OpenAI CLIP)</div>
+          </div>
+          <div class="column stat-box">
+            <div class="stat-number">24.8% &rarr; 82.4%</div>
+            <div class="stat-label">COCO-MCQ accuracy<br>(LAION-2B CLIP)</div>
+          </div>
+          <div class="column stat-box">
+            <div class="stat-number">25.0% &rarr; 33.3%</div>
+            <div class="stat-label">COCO R-Neg@1<br>(negated-caption retrieval)</div>
+          </div>
+          <div class="column stat-box">
+            <div class="stat-number">&approx;2M</div>
+            <div class="stat-label">parameters in NegSplit,<br>the only trained component</div>
+          </div>
+          <div class="column stat-box">
+            <div class="stat-number">0</div>
+            <div class="stat-label">CLIP weights updated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Frozen vision-language models often match concepts mentioned in a caption without respecting their
+            negation: a query for "a kitchen with no toaster" favors an image containing a toaster. Yet these
+            models match affirmative descriptions far more reliably. We exploit this asymmetry with
+            <strong>Negation-Aware Evidence Scoring (NAES)</strong>, a training-free framework that reformulates
+            negated descriptions as affirmative queries and combines their evidence according to caption structure.
+            A lightweight decomposer, <strong>NegSplit</strong> (about 2M parameters), extracts the negated span and
+            the remaining affirmative content. Captions with affirmative content are matched on that content, with
+            a presence-based correction for the denied object; negation-only captions are scored by reflecting the
+            denied object's presence evidence around a calibrated reference.
+          </p>
+          <p>
+            Scoring each option independently, NAES raises COCO-MCQ accuracy from 39.3% to 70.3% with OpenAI CLIP
+            and from 24.8% to 74.6% with LAION-2B CLIP, and improves negated-caption retrieval on COCO (R-Neg@1
+            from 25.0% to 33.3%) and MSR-VTT. When competing options are also used to center and align evidence,
+            accuracy reaches 78.7% and 82.4%. Gains transfer to SigLIP, SigLIP 2, and larger CLIP encoders. Controls
+            and stress tests show where object-level evidence helps and where it falls short, notably for
+            attribute, event, and relation negation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method overview</h2>
+    <div class="results-figure">
+      <img src="static/images/method.jpg" alt="NAES method overview for MCQ" width="100%">
+    </div>
+    <p class="caption has-text-centered">
+      NAES has three stages. <strong>(1)</strong> NegSplit, a 2M-parameter text-only encoder, extracts each option's
+      negated span and denied object, leaving an affirmative remainder. <strong>(2)</strong> Frozen CLIP scores
+      positive and hybrid remainders against crop-grounded, candidate-specific image vectors, with a fixed
+      &lambda;=0.3 presence correction for hybrid options. <strong>(3)</strong> Negation-only options are scored by
+      reflecting denied-object presence evidence around a calibrated reference, either independently or using the
+      competing options to center and align evidence. Per-view ranks are fused for the final prediction. The CLIP
+      encoders are frozen throughout; only NegSplit is trained, on synthetic text outside the evaluation benchmarks.
+    </p>
+
+    <div class="content">
+      <p>
+        The key observation motivating this design: OpenAI CLIP already gets <strong>69.1%</strong> accuracy on
+        COCO-MCQ questions whose correct answer is positive, but only <strong>6.8%</strong> when the correct answer
+        is negation-only &mdash; far below the 25% chance level, consistent with an affirmation bias toward
+        mentioned objects regardless of polarity. NAES exploits the model's much stronger affirmative matching by
+        reformulating what a caption denies into something CLIP is good at scoring, rather than fine-tuning the
+        encoder to handle negation directly.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <div class="content">
+      <p class="has-text-centered">
+        Multiple-choice accuracy (%) with CLIP ViT-B/32, averaged over all 24 option permutations. NAES
+        (independent) scores each option on its own; NAES (conditioned) additionally uses the competing options to
+        center and align evidence.
+      </p>
+      <div class="table-container">
+        <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth mcq-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Method</th>
+              <th colspan="4">COCO-MCQ</th>
+              <th colspan="4">VOC2007-MCQ</th>
+            </tr>
+            <tr>
+              <th>Pos.</th><th>Hyb.</th><th>Neg.</th><th>Avg</th>
+              <th>Pos.</th><th>Hyb.</th><th>Neg.</th><th>Avg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="9" style="text-align:left"><strong>OpenAI CLIP ViT-B/32</strong></td></tr>
+            <tr><td>CLIP (matched)</td><td>69.1</td><td>39.3</td><td>6.8</td><td>39.3</td><td>82.6</td><td>59.0</td><td>3.3</td><td>38.7</td></tr>
+            <tr><td>NegCLIP (ICLR'23)</td><td>49.2</td><td>16.3</td><td>13.9</td><td>26.8</td><td>70.5</td><td>42.3</td><td>4.6</td><td>30.2</td></tr>
+            <tr><td>CLIP+NegFull (CVPR'25)</td><td>73.1</td><td>54.7</td><td>33.2</td><td>54.2</td><td>85.0</td><td>79.5</td><td>31.7</td><td>60.1</td></tr>
+            <tr><td>SpaceVLM (arXiv'25)</td><td>77.4</td><td>50.0</td><td>71.8</td><td>66.3</td><td>85.8</td><td>76.8</td><td>84.2</td><td>81.1</td></tr>
+            <tr><td>PeakPatch (ECCV'26)</td><td><strong>98.1</strong></td><td>60.7</td><td>63.2</td><td>74.3</td><td><strong>99.7</strong></td><td>62.2</td><td>57.9</td><td>65.5</td></tr>
+            <tr class="ours"><td>NAES (independent)</td><td>76.8</td><td>65.8</td><td>68.1</td><td>70.3</td><td>88.7</td><td>87.9</td><td>71.3</td><td>81.0</td></tr>
+            <tr class="ours"><td>NAES (conditioned)</td><td>76.6</td><td><strong>75.5</strong></td><td><strong>84.5</strong></td><td><strong>78.7</strong></td><td>86.4</td><td><strong>90.4</strong></td><td><strong>94.2</strong></td><td><strong>91.5</strong></td></tr>
+            <tr><td colspan="9" style="text-align:left"><strong>LAION-2B CLIP ViT-B/32</strong></td></tr>
+            <tr><td>CLIP (matched)</td><td>44.5</td><td>14.9</td><td>14.0</td><td>24.8</td><td>66.3</td><td>37.0</td><td>5.4</td><td>27.6</td></tr>
+            <tr><td>KTN (arXiv'26)</td><td>--</td><td>--</td><td>--</td><td>79.5</td><td>--</td><td>--</td><td>--</td><td>92.1</td></tr>
+            <tr class="ours"><td>NAES (independent)</td><td>78.2</td><td>72.2</td><td>73.2</td><td>74.6</td><td>90.5</td><td>89.7</td><td>69.7</td><td>81.4</td></tr>
+            <tr class="ours"><td>NAES (conditioned)</td><td>80.8</td><td><strong>79.1</strong></td><td><strong>87.8</strong></td><td><strong>82.4</strong></td><td>90.6</td><td><strong>91.1</strong></td><td><strong>95.8</strong></td><td><strong>93.0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="has-text-centered" style="font-size: 0.9rem; color: #777;">
+        Full comparisons, retrieval recall, ablations, and transfer to SigLIP / SigLIP 2 / larger CLIP encoders are
+        in the paper.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Why affirmation helps</h2>
+    <div class="content has-text-justified">
+      <p>
+        CLIP's weakness is not vision &mdash; it is polarity. The encoder can tell whether an object is present in
+        an image; it is just unreliable at using that signal correctly when a caption says the object is
+        <em>absent</em>. NAES never asks CLIP to reason about negation directly. Instead, NegSplit rewrites each
+        option into (a) an affirmative remainder, scored the normal way CLIP is good at, and (b) a denied object,
+        whose presence evidence is reflected around a calibrated reference so that strong evidence for the object
+        counts <em>against</em> the option that denies it. When several options compete for the same question,
+        NAES also centers and aligns that evidence across the candidate pool, which is where most of the remaining
+        gain comes from.
+      </p>
+      <p>
+        Because only NegSplit (&approx;2M parameters) is trained, and on synthetic text with no images, the
+        approach transfers across CLIP variants, VOC and COCO object vocabularies, and multiple CLIP-family
+        encoders without any re-training of the vision-language model itself.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{pokhrel2026negation,
+  title     = {Negation Through Affirmation: Leveraging Positive Evidence in Vision-Language Models},
+  author    = {Pokhrel, Aashish and Anvekar, Tejas and Gupta, Vivek and Sheshappanavar, Shivanand Venkanna},
+  journal   = {arXiv preprint},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        Geometric Intelligence Research Lab &middot; Department of Computer Science, University of Wyoming
+      </p>
+      <p>
+        This page was built with the
+        <a href="https://github.com/nerfies/nerfies.github.io">Nerfies project page template</a>, licensed under a
+        <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+          Attribution-ShareAlike 4.0 International License</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

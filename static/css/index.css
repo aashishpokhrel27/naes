@@ -1,0 +1,109 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.publication-title {
+  font-weight: 900;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+  color: #5a5a5a;
+}
+
+.publication-awards {
+  color: #ff3860;
+  font-weight: bold;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.publication-links a {
+  margin-right: 0.5rem;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.hero-body {
+  padding-top: 2.5rem;
+  padding-bottom: 2rem;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+
+.stat-number {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: hsl(204, 86%, 53%);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: #4a4a4a;
+}
+
+.results-figure img {
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+
+.caption {
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  margin-top: 0.75rem;
+}
+
+.content table.mcq-table {
+  font-size: 0.92rem;
+}
+
+.content table.mcq-table th,
+.content table.mcq-table td {
+  text-align: center;
+  padding: 0.35rem 0.6rem;
+}
+
+.content table.mcq-table td:first-child,
+.content table.mcq-table th:first-child {
+  text-align: left;
+}
+
+.content table.mcq-table tr.ours td {
+  font-weight: 600;
+  background-color: #eef7ff;
+}
+
+footer .icon-link {
+  font-size: 25px;
+  color: #3273dc;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+.pre-section {
+  padding: 1rem 1.5rem;
+  background-color: #f5f6f8;
+  border-radius: 8px;
+}
