@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="NAES: Negation-Aware Evidence Scoring — a training-free method that makes frozen CLIP models respect negation by reusing their stronger affirmative matching.">
+        content="NAES: Negation-Aware Evidence Scoring, a training-free method that makes frozen CLIP models respect negation by reusing their stronger affirmative matching.">
   <meta name="keywords" content="negation, vision-language models, CLIP, training-free, image retrieval, multiple-choice evaluation">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Negation Through Affirmation: Leveraging Positive Evidence in Vision-Language Models</title>
@@ -51,7 +51,7 @@
             <span class="author-block"><sup>2</sup>Arizona State University</span>
           </div>
 
-          <div class="is-size-6 publication-venue">Preprint — under review</div>
+          <div class="is-size-6 publication-venue">Preprint, under review</div>
 
           <div class="column has-text-centered">
             <div class="publication-links">
@@ -189,7 +189,7 @@
       <p>
         The key observation motivating this design: OpenAI CLIP already gets <strong>69.1%</strong> accuracy on
         COCO-MCQ questions whose correct answer is positive, but only <strong>6.8%</strong> when the correct answer
-        is negation-only &mdash; far below the 25% chance level, consistent with an affirmation bias toward
+        is negation-only, far below the 25% chance level, consistent with an affirmation bias toward
         mentioned objects regardless of polarity. NAES exploits the model's much stronger affirmative matching by
         reformulating what a caption denies into something CLIP is good at scoring, rather than fine-tuning the
         encoder to handle negation directly.
@@ -250,7 +250,7 @@
     <h2 class="title is-3 has-text-centered">Why affirmation helps</h2>
     <div class="content has-text-justified">
       <p>
-        CLIP's weakness is not vision &mdash; it is polarity. The encoder can tell whether an object is present in
+        CLIP's weakness is not vision: it is polarity. The encoder can tell whether an object is present in
         an image; it is just unreliable at using that signal correctly when a caption says the object is
         <em>absent</em>. NAES never asks CLIP to reason about negation directly. Instead, NegSplit rewrites each
         option into (a) an affirmative remainder, scored the normal way CLIP is good at, and (b) a denied object,
